@@ -1,6 +1,7 @@
 //This reuses your existing apiRequest() function, which automatically attaches the JWT token.
 import { apiRequest } from "./api";
 
+
 export async function getAllTasks(
     page = 0,
     size = 10,
@@ -8,9 +9,10 @@ export async function getAllTasks(
     directionCriteria = "desc"
 ) {
     return apiRequest(
-        `/api/tasks?pageNumber=${page}&pageSize=${size}&sortByColumn=${sortByColumn}&directionCriteria=${directionCriteria}`
+        `/api/tasks/my?pageNumber=${page}&pageSize=${size}&sortBy=${sortByColumn}&sortingDirection=${directionCriteria}`
     );
 }
+
 export async function createTask(taskData) {
     return apiRequest("/api/tasks", {
         method: "POST",
