@@ -1,16 +1,105 @@
-# React + Vite
+# TaskFlow – Task Management Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TaskFlow is a React-based task management application that provides a user-friendly interface for managing tasks through a Spring Boot REST API.
 
-Currently, two official plugins are available:
+## Live Application
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[TaskFlow Frontend](https://task-mgmt-frontend.pages.dev/)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User registration and login
+- JWT-based authentication
+- Role-based access control (ADMIN and USER)
+- Create, view, update and delete tasks
+- Update task status
+- View tasks assigned to the logged-in user
+- Task filtering and searching
+- Task sorting and pagination
+- Dashboard with task summary cards
 
-## Expanding the ESLint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Vite
+- JavaScript
+- CSS
+- Fetch API
+- JWT Authentication
+- Spring Boot REST API
+- GitHub Actions
+- Cloudflare Pages
+
+## Prerequisites
+
+- Node.js and npm
+- Git
+- Running TaskFlow backend API
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/vjasrotia1/task-mgmt-frontend.git
+cd task-mgmt-frontend
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Configure the backend API URL
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_BASE_URL=http://localhost:8080
+```
+
+Use the appropriate backend API URL for your environment.
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start development server |
+| `npm run build` | Build production application |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
+
+## Backend Integration
+
+The frontend communicates with the TaskFlow Spring Boot REST API.
+
+Backend repository:
+
+https://github.com/vjasrotia1/task_management
+
+The API uses JWT authentication to secure protected endpoints.
+
+## CI/CD
+
+GitHub Actions automatically runs the frontend build workflow on pushes and pull requests targeting the `main` branch.
+
+The production frontend is deployed using Cloudflare Pages.
+
+## Future Improvements
+
+- Improved responsive design
+- Enhanced dashboard analytics
+- Additional task management features
+
+## Author
+
+Developed as part of a full-stack Java and React task management project.
