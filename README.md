@@ -60,6 +60,7 @@ VITE_API_BASE_URL=http://localhost:8080
 ```
 
 Use the appropriate backend API URL for your environment.
+For production, configure `VITE_API_BASE_URL` in the Cloudflare Pages environment variables to point to your backend API.
 
 ### 4. Start the development server
 
