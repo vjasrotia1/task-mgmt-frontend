@@ -2,16 +2,21 @@
 import { apiRequest } from "./api";
 
 
+
 export async function getAllTasks(
     page = 0,
     size = 10,
     sortByColumn = "createdAt",
-    directionCriteria = "desc"
+    directionCriteria = "desc",
+    role = "USER"
 ) {
-    return apiRequest(
-        `/api/tasks/my?pageNumber=${page}&pageSize=${size}&sortBy=${sortByColumn}&sortingDirection=${directionCriteria}`
-    );
+    const endpoint = role === "ADMIN"
+        ? `/api/tasks?pageNumber=${page}&pageSize=${size}&sortByColumn=${sortByColumn}&directionCriteria=${directionCriteria}`
+        : `/api/tasks/my?pageNumber=${page}&pageSize=${size}&sortBy=${sortByColumn}&sortingDirection=${directionCriteria}`;
+
+    return apiRequest(endpoint);
 }
+
 
 export async function createTask(taskData) {
     return apiRequest("/api/tasks", {

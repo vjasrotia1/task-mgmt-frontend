@@ -4,7 +4,7 @@ import "./App.css";
 
 import Login from "./components/Login";
 import Register from "./components/Register";
-import { logoutUser } from "./services/authService";
+import { logoutUser, getUserRole } from "./services/authService";
 import {
     getAllTasks,
     createTask,
@@ -18,6 +18,7 @@ function App() {
     const [isAuthenticated, setIsAuthenticated] = useState(
         Boolean(localStorage.getItem("token"))
     );
+    const [userRole, setUserRole] = useState(getUserRole());
 
     const [showRegister, setShowRegister] = useState(false);
     const [tasks, setTasks] = useState([]);
@@ -73,14 +74,18 @@ function App() {
                     currentPage,
                     pageSize,
                     sortBy,
-                    sortDirection
+                    sortDirection,
+                    userRole
                 );
                 setTasks(data.content ?? []);
                 setTotalPages(data.totalPages ?? 0);
                 setTotalElements(data.totalElements ?? 0);
                 const allTasksData = await getAllTasks(
                     0,
-                    Math.max(data.totalElements ?? 0, 1)
+                    Math.max(data.totalElements ?? 0, 1),
+                    sortBy,
+                    sortDirection,
+                    userRole
                 );
 
                 setSummaryTasks(allTasksData.content ?? []);
@@ -100,13 +105,14 @@ function App() {
         }
 
         loadTasks();
-    }, [isAuthenticated, currentPage, pageSize, sortBy, sortDirection]);
+    }, [isAuthenticated, currentPage, pageSize, sortBy, sortDirection,userRole]);
     //This ensures the task list reloads whenever the sorting field or direction changes.
     //This ensures that selecting another page triggers a fresh API request.
     //This fetches the first page of tasks whenever an authenticated user enters the dashboard.
 
     function handleLogout() {
         logoutUser();
+        setUserRole(null);
         setIsAuthenticated(false);
         setShowRegister(false);
     }
@@ -130,7 +136,13 @@ function App() {
                 });
             }
 
-            const data = await getAllTasks();
+            const data = await getAllTasks(
+                currentPage,
+                pageSize,
+                sortBy,
+                sortDirection,
+                userRole
+            );
             setTasks(data.content ?? []);
 
             setTaskForm({
@@ -158,7 +170,13 @@ function App() {
         try {
             await deleteTask(taskId);
 
-            const data = await getAllTasks();
+            const data = await getAllTasks(
+                currentPage,
+                pageSize,
+                sortBy,
+                sortDirection,
+                userRole
+            );
             setTasks(data.content ?? []);
             setTasksError("");
         } catch (error) {
@@ -169,7 +187,13 @@ function App() {
         try {
             await updateTaskStatus(taskId, newStatus);
 
-            const data = await getAllTasks();
+            const data = await getAllTasks(
+                currentPage,
+                pageSize,
+                sortBy,
+                sortDirection,
+                userRole
+            );
             setTasks(data.content ?? []);
             setTasksError("");
         } catch (error) {
@@ -182,7 +206,10 @@ function App() {
             <Register onShowLogin={() => setShowRegister(false)} />
         ) : (
             <Login
-                onLogin={() => setIsAuthenticated(true)}
+                onLogin={() => {
+                    setUserRole(getUserRole());
+                    setIsAuthenticated(true);
+                }}
                 onShowRegister={() => setShowRegister(true)}
             />
         );
