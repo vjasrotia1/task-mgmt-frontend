@@ -5,6 +5,11 @@ TaskFlow is a React-based task management application that provides a user-frien
 ## Live Application
 
 [TaskFlow Frontend](https://task-mgmt-frontend.pages.dev/)
+## Application Screenshots
+
+### Admin Dashboard
+
+![TaskFlow Admin Dashboard](screenshots/admin-dashboard.jpeg)
 
 ## Features
 
